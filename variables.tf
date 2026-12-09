@@ -11,6 +11,10 @@ Optional:
     - tags_all
     - organizational_unit_exclusion (block):
         - organizations_entity_path (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -24,6 +28,11 @@ EOT
     organizational_unit_exclusion = optional(list(object({
       organizations_entity_path = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
